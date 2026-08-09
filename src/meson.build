@@ -7,7 +7,7 @@ vkBasalt_src = [
   'command_buffer.cpp',
   'config.cpp',
   'descriptor_set.cpp',
-  'effect_bloom.cpp',
+  #'effect_bloom.cpp',
   'effect_cas.cpp',
   'effect.cpp',
   'effect_deband.cpp',

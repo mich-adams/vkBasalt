@@ -8,8 +8,8 @@ stdenvNoCC.mkDerivation {
   src = fetchFromGitHub {
     owner = "crosire";
     repo = "reshade";
-    rev = "v6.7.3";
-    hash = "sha256-fFPSFkBM1lP2y1H0MGPLpZRffs9ETlbEPivv2bJ4Wmo=";
+    rev = "v6.8.0";
+    hash = "sha256-K6QC7CLqy8M318n9WbuqGvcRF9g9abvDD/xbr7T+nXo=";
   };
 
   installPhase = ''

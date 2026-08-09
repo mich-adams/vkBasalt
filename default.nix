@@ -18,7 +18,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "vkbasalt";
-  version = "0.4.0.0";
+  version = "0.4.1";
 
   src = ./.;
 
