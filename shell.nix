@@ -1,12 +1,8 @@
 {
   pkgs ? import <nixpkgs> { config.allowUnfree = true; },
 }:
-pkgs.mkShell {
-  name = "vkBasalt";
-  ENABLE_VKBASALT = 1;
-  VKBASALT_CONFIG_FILE = ./config/vkBasalt.conf;
-  VKBASALT_LOG_LEVEL = "trace";
-  buildInputs = with pkgs; [
+let
+packages = with pkgs; [
     clang
     clang-tools
     pkg-config
@@ -21,5 +17,13 @@ pkgs.mkShell {
     ninja
     glsl_analyzer
     glslviewer
-  ];
+];
+in
+pkgs.mkShell {
+inherit packages;
+  name = "vkBasalt";
+  ENABLE_VKBASALT = 1;
+  VKBASALT_CONFIG_FILE = ./config/vkBasalt.conf;
+  VKBASALT_LOG_LEVEL = "trace";
+  LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath packages;
 }

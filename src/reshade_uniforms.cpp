@@ -15,7 +15,7 @@ const std::string defaultRuntimePathnamePrefix = "/tmp/shader_runtime_";
 
 namespace vkBasalt
 {
-    void enumerateReshadeUniforms(reshadefx::module module)
+    void enumerateReshadeUniforms(reshadefx::effect_module module)
     {
         for (auto& uniform : module.uniforms)
         {
@@ -28,7 +28,7 @@ namespace vkBasalt
         }
     }
 
-    std::vector<std::shared_ptr<ReshadeUniform>> createReshadeUniforms(reshadefx::module module)
+    std::vector<std::shared_ptr<ReshadeUniform>> createReshadeUniforms(reshadefx::effect_module module)
     {
         std::vector<std::shared_ptr<ReshadeUniform>> uniforms;
         for (auto& uniform : module.uniforms)
@@ -89,12 +89,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    FrameTimeUniform::FrameTimeUniform(reshadefx::uniform_info uniformInfo)
+    FrameTimeUniform::FrameTimeUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "frametime")
         {
-            Logger::err("Tried to create a FrameTimeUniform from a non frametime uniform_info");
+            Logger::err("Tried to create a FrameTimeUniform from a non frametime uniform");
         }
         lastFrame = std::chrono::high_resolution_clock::now();
         offset    = uniformInfo.offset;
@@ -113,12 +113,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    FrameCountUniform::FrameCountUniform(reshadefx::uniform_info uniformInfo)
+    FrameCountUniform::FrameCountUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "framecount")
         {
-            Logger::err("Tried to create a FrameCountUniform from a non framecount uniform_info");
+            Logger::err("Tried to create a FrameCountUniform from a non framecount uniform");
         }
         offset = uniformInfo.offset;
         size   = uniformInfo.size;
@@ -133,12 +133,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    DateUniform::DateUniform(reshadefx::uniform_info uniformInfo)
+    DateUniform::DateUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "date")
         {
-            Logger::err("Tried to create a DateUniform from a non date uniform_info");
+            Logger::err("Tried to create a DateUniform from a non date uniform");
         }
         offset = uniformInfo.offset;
         size   = uniformInfo.size;
@@ -160,12 +160,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    TimerUniform::TimerUniform(reshadefx::uniform_info uniformInfo)
+    TimerUniform::TimerUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "timer")
         {
-            Logger::err("Tried to create a TimerUniform from a non timer uniform_info");
+            Logger::err("Tried to create a TimerUniform from a non timer uniform");
         }
         start  = std::chrono::high_resolution_clock::now();
         offset = uniformInfo.offset;
@@ -183,12 +183,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    PingPongUniform::PingPongUniform(reshadefx::uniform_info uniformInfo)
+    PingPongUniform::PingPongUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "pingpong")
         {
-            Logger::err("Tried to create a PingPongUniform from a non pingpong uniform_info");
+            Logger::err("Tried to create a PingPongUniform from a non pingpong uniform");
         }
         if (auto minAnnotation =
                 std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "min"; });
@@ -258,12 +258,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    RandomUniform::RandomUniform(reshadefx::uniform_info uniformInfo)
+    RandomUniform::RandomUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "random")
         {
-            Logger::err("Tried to create a RandomUniform from a non random uniform_info");
+            Logger::err("Tried to create a RandomUniform from a non random uniform");
         }
         if (auto minAnnotation =
                 std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "min"; });
@@ -290,12 +290,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    KeyUniform::KeyUniform(reshadefx::uniform_info uniformInfo)
+    KeyUniform::KeyUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "key")
         {
-            Logger::err("Tried to create a KeyUniform from a non key uniform_info");
+            Logger::err("Tried to create a KeyUniform from a non key uniform");
         }
         offset = uniformInfo.offset;
         size   = uniformInfo.size;
@@ -310,12 +310,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    MouseButtonUniform::MouseButtonUniform(reshadefx::uniform_info uniformInfo)
+    MouseButtonUniform::MouseButtonUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "mousebutton")
         {
-            Logger::err("Tried to create a MouseButtonUniform from a non mousebutton uniform_info");
+            Logger::err("Tried to create a MouseButtonUniform from a non mousebutton uniform");
         }
         offset = uniformInfo.offset;
         size   = uniformInfo.size;
@@ -330,12 +330,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    MousePointUniform::MousePointUniform(reshadefx::uniform_info uniformInfo)
+    MousePointUniform::MousePointUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "mousepoint")
         {
-            Logger::err("Tried to create a MousePointUniform from a non mousepoint uniform_info");
+            Logger::err("Tried to create a MousePointUniform from a non mousepoint uniform");
         }
         offset = uniformInfo.offset;
         size   = uniformInfo.size;
@@ -350,12 +350,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    MouseDeltaUniform::MouseDeltaUniform(reshadefx::uniform_info uniformInfo)
+    MouseDeltaUniform::MouseDeltaUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "mousedelta")
         {
-            Logger::err("Tried to create a MouseDeltaUniform from a non mousedelta uniform_info");
+            Logger::err("Tried to create a MouseDeltaUniform from a non mousedelta uniform");
         }
         offset = uniformInfo.offset;
         size   = uniformInfo.size;
@@ -370,12 +370,12 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    DepthUniform::DepthUniform(reshadefx::uniform_info uniformInfo)
+    DepthUniform::DepthUniform(reshadefx::uniform uniformInfo)
     {
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (source->value.string_data != "bufready_depth")
         {
-            Logger::err("Tried to create a DepthUniform from a non bufready_depth uniform_info");
+            Logger::err("Tried to create a DepthUniform from a non bufready_depth uniform");
         }
         offset = uniformInfo.offset;
         size   = uniformInfo.size;
@@ -390,11 +390,11 @@ namespace vkBasalt
     }
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////////
-    RuntimeUniform::RuntimeUniform(reshadefx::uniform_info uniformInfo)
+    RuntimeUniform::RuntimeUniform(reshadefx::uniform uniformInfo)
     {
-        offset = uniformInfo.offset;
-        size   = uniformInfo.size;
-        type   = uniformInfo.type;
+        offset      = uniformInfo.offset;
+        size        = uniformInfo.size;
+        type        = uniformInfo.type;
         auto source = std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "source"; });
         if (auto pathnameAnnotation =
                 std::find_if(uniformInfo.annotations.begin(), uniformInfo.annotations.end(), [](const auto& a) { return a.name == "pathname"; });
@@ -405,7 +405,7 @@ namespace vkBasalt
         }
         else
         {
-            pathname = new char[defaultRuntimePathnamePrefix.length() + source->value.string_data.length() + 1];
+            pathname                 = new char[defaultRuntimePathnamePrefix.length() + source->value.string_data.length() + 1];
             std::string tmp_pathname = defaultRuntimePathnamePrefix + source->value.string_data;
             strcpy(pathname, tmp_pathname.c_str());
         }
@@ -424,25 +424,35 @@ namespace vkBasalt
             defaultValueAnnotation != uniformInfo.annotations.end())
         {
             reshadefx::constant value = defaultValueAnnotation->value;
-            if (type.is_floating_point()) {
+            if (type.is_floating_point())
+            {
                 defaultValue = std::vector<float>(value.as_float, value.as_float + type.components());
-                Logger::debug(std::string("Found float* runtime uniform: ") + pathname + " " + std::to_string(projId) +
-                    " of size " + std::to_string(type.components()) + "\n");
-            } else if (type.is_boolean()) {
+                Logger::debug(std::string("Found float* runtime uniform: ") + pathname + " " + std::to_string(projId) + " of size "
+                              + std::to_string(type.components()) + "\n");
+            }
+            else if (type.is_boolean())
+            {
                 defaultValue = std::vector<uint32_t>(value.as_uint, value.as_uint + type.components());
-                Logger::debug(std::string("Found bool* runtime uniform: ") + pathname + " " + std::to_string(projId) +
-                    " of size " + std::to_string(type.components()) + "\n");
-            } else if (type.is_numeric()) {
-                if (type.is_signed()) {
+                Logger::debug(std::string("Found bool* runtime uniform: ") + pathname + " " + std::to_string(projId) + " of size "
+                              + std::to_string(type.components()) + "\n");
+            }
+            else if (type.is_numeric())
+            {
+                if (type.is_signed())
+                {
                     defaultValue = std::vector<int32_t>(value.as_int, value.as_int + type.components());
-                    Logger::debug(std::string("Found int32_t* runtime uniform: ") + pathname + " " + std::to_string(projId) +
-                        " of size " + std::to_string(type.components()) + "\n");
-                } else {
-                    defaultValue = std::vector<uint32_t>(value.as_uint, value.as_uint + type.components());
-                    Logger::debug(std::string("Found uint32_t* runtime uniform: ") + pathname + " " + std::to_string(projId) +
-                        " of size " + std::to_string(type.components()) + "\n");
+                    Logger::debug(std::string("Found int32_t* runtime uniform: ") + pathname + " " + std::to_string(projId) + " of size "
+                                  + std::to_string(type.components()) + "\n");
                 }
-            } else {
+                else
+                {
+                    defaultValue = std::vector<uint32_t>(value.as_uint, value.as_uint + type.components());
+                    Logger::debug(std::string("Found uint32_t* runtime uniform: ") + pathname + " " + std::to_string(projId) + " of size "
+                                  + std::to_string(type.components()) + "\n");
+                }
+            }
+            else
+            {
                 Logger::err("Tried to create a runtime uniform variable of an unsupported type");
             }
         }
@@ -450,46 +460,63 @@ namespace vkBasalt
     void RuntimeUniform::update(void* mapedBuffer)
     {
         std::variant<std::monostate, std::vector<float>, std::vector<int32_t>, std::vector<uint32_t>, bool> value;
-        if (shmKey != -1) {
-            int shmId = shmget(shmKey,size,0444); // read-only
-            if (shmId != -1) {
-                if (type.is_floating_point()) {
+        if (shmKey != -1)
+        {
+            int shmId = shmget(shmKey, size, 0444); // read-only
+            if (shmId != -1)
+            {
+                if (type.is_floating_point())
+                {
                     float* raw_ptr = static_cast<float*>(shmat(shmId, nullptr, 0));
-                    value = std::vector<float>(raw_ptr, raw_ptr + type.components());
+                    value          = std::vector<float>(raw_ptr, raw_ptr + type.components());
                     shmdt(raw_ptr);
-                } else if (type.is_boolean()) {
+                }
+                else if (type.is_boolean())
+                {
                     bool* raw_ptr = static_cast<bool*>(shmat(shmId, nullptr, 0));
 
                     // convert to a uint32_t vector, that's how the reshade uniform code understands booleans
                     std::vector<uint32_t> bools_as_uint;
-                    for(size_t i = 0; i < type.components(); ++i) {
+                    for (size_t i = 0; i < type.components(); ++i)
+                    {
                         bools_as_uint.push_back(static_cast<uint32_t>(raw_ptr[i]));
                     }
                     value = bools_as_uint;
                     shmdt(raw_ptr);
-                } else if (type.is_numeric()) {
-                    if (type.is_signed()) {
+                }
+                else if (type.is_numeric())
+                {
+                    if (type.is_signed())
+                    {
                         int32_t* raw_ptr = static_cast<int32_t*>(shmat(shmId, nullptr, 0));
-                        value = std::vector<int32_t>(raw_ptr, raw_ptr + type.components());
+                        value            = std::vector<int32_t>(raw_ptr, raw_ptr + type.components());
                         shmdt(raw_ptr);
-                    } else {
+                    }
+                    else
+                    {
                         uint32_t* raw_ptr = static_cast<uint32_t*>(shmat(shmId, nullptr, 0));
-                        value = std::vector<uint32_t>(raw_ptr, raw_ptr + type.components());
+                        value             = std::vector<uint32_t>(raw_ptr, raw_ptr + type.components());
                         shmdt(raw_ptr);
                     }
                 }
             }
         }
-        if (std::holds_alternative<std::monostate>(value)) {
+        if (std::holds_alternative<std::monostate>(value))
+        {
             value = defaultValue;
         }
-        if (std::holds_alternative<std::vector<float>>(value)) {
+        if (std::holds_alternative<std::vector<float>>(value))
+        {
             std::vector<float>& vec = std::get<std::vector<float>>(value);
             std::memcpy((uint8_t*) mapedBuffer + offset, vec.data(), vec.size() * sizeof(float));
-        } else if (std::holds_alternative<std::vector<int32_t>>(value)) {
+        }
+        else if (std::holds_alternative<std::vector<int32_t>>(value))
+        {
             std::vector<int32_t>& vec = std::get<std::vector<int32_t>>(value);
             std::memcpy((uint8_t*) mapedBuffer + offset, vec.data(), vec.size() * sizeof(int32_t));
-        } else if (std::holds_alternative<std::vector<uint32_t>>(value)) {
+        }
+        else if (std::holds_alternative<std::vector<uint32_t>>(value))
+        {
             std::vector<uint32_t>& vec = std::get<std::vector<uint32_t>>(value);
             std::memcpy((uint8_t*) mapedBuffer + offset, vec.data(), vec.size() * sizeof(uint32_t));
         }

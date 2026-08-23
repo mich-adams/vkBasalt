@@ -42,7 +42,6 @@
 #include "effect_lift_gamma_gain.hpp"
 #include "effect_lut.hpp"
 #include "effect_reinhard.hpp"
-#include "effect_reshade.hpp"
 #include "effect_transfer.hpp"
 #include "effect_vibrance.hpp"
 
@@ -56,7 +55,7 @@
 
 namespace vkBasalt
 {
-    std::shared_ptr<Config>              pConfig = nullptr;
+    std::shared_ptr<Config> pConfig = nullptr;
 
     Logger Logger::s_instance;
 
@@ -521,14 +520,8 @@ namespace vkBasalt
             }
             else
             {
-                pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(new ReshadeEffect(pLogicalDevice,
-                                                                                               pLogicalSwapchain->format,
-                                                                                               pLogicalSwapchain->imageExtent,
-                                                                                               firstImages,
-                                                                                               secondImages,
-                                                                                               pConfig.get(),
-                                                                                               effectStrings[i])));
-                Logger::debug("created ReshadeEffect");
+                // TODO I'm pretty sure the previous else-if can be turned into else but I have a feeling that will cause problems
+                Logger::debug("else");
             }
         }
 

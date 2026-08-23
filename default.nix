@@ -10,7 +10,6 @@
   vulkan-headers,
   pkgsi686Linux,
   callPackage,
-  reshade-lib ? (callPackage ./reshade.nix { }),
   vkbasalt32 ? pkgsi686Linux.callPackage ./default.nix { },
 }:
 let
@@ -27,20 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
     meson
     ninja
     pkg-config
-    stb
   ];
   buildInputs = [
     libX11
     spirv-headers
     vulkan-headers
     stb
-    reshade-lib
   ];
   mesonFlags = [ "-Dappend_libdir_vkbasalt=true" ];
-
-  postFetch = ''
-    cp -f ${reshade-lib}/* src/reshade/
-  '';
 
   postInstall = lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
     install -Dm 644 $src/config/vkBasalt.conf $out/share/vkBasalt/vkBasalt.conf

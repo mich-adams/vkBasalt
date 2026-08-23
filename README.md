@@ -1,7 +1,7 @@
 # vkBasalt
 vkBasalt is a Vulkan post processing layer to enhance the visual graphics of games.
 
-Currently, the built-in effects are:
+Currently, the effects are:
 - Contrast Adaptive Sharpening
 - Denoised Luma Sharpening
 - DPX (Kodak Cineon)
@@ -11,7 +11,12 @@ Currently, the built-in effects are:
 - Vibrance
 - 3D color LookUp Table
 
-It is also possible to use Reshade Fx shaders.
+## Examples
+### Lift Gamma Gain
+| Before                           | After                           |
+| -------------------------------- | ------------------------------- |
+| ![before](assets/lgg_before.png) | ![after](assets/lgg_after.png)  |
+
 
 ## Building from Source
 
@@ -83,19 +88,6 @@ The config file will be searched for in the following locations:
 
 If you want to make changes for one game only, you can create a file named `vkBasalt.conf` in the working directory of the game and change the values there.
 
-#### Reshade Fx shaders
-
-To run reshade fx shaders e.g. shaders from the [reshade repo](https://github.com/crosire/reshade-shaders), you have to set `reshadeTexturePath` and `reshadeIncludePath` to the matching dirctories from the repo. To then use a specific shader you need to set a custom effect name to the shader path and then add that effect name to `effects` like every other effect.
-
-```ini
-effects = colorfulness:denoise
-
-colorfulness = /home/user/reshade-shaders/Shaders/Colourfulness.fx
-denoise = /home/user/reshade-shaders/Shaders/Denoise.fx
-reshadeTexturePath = /home/user/reshade-shaders/Textures
-reshadeIncludePath = /home/user/reshade-shaders/Shaders
-```
-
 #### Ingame Input
 
 The [HOME key](https://en.wikipedia.org/wiki/Home_key) can be used to disable and re-enable the applied effects, the key can also be changed in the config file. This is based on X11 so it won't work on pure wayland. It **should** however at least not crash without X11.
@@ -113,10 +105,9 @@ By default the logger outputs to stderr, a file as output location can be set wi
 #### Does vkBasalt work with dxvk and vkd3d?
 Yes.
 #### So is vkBasalt just a reshade port for linux?
-Not really, most of the code was written from scratch. vkBasalt directly uses reshade source code for the shader compiler (thanks [@crosire](https://github.com/crosire)), but that's about it.
-#### Does every reshade shader work?
-No. Shaders that need multiple techniques do not work, there might still be problems with stencil and blending and depth buffer access isn't ready yet.
+Not really, most of the code was written from scratch. Previously, vkBasalt directly uses reshade source code for the shader compiler (thanks [@crosire](https://github.com/crosire)). Currently, support for reshade fx shaders has been removed because:
+    1. Trying to debundle and update the reshade code was giving me so many problems with the api changes, vulkan changes, and dependency changes.
+    2. Any reshade FX shaders I do want, I will just port/use an equivalent in GLSL. 
+    3. Reshade FX shader didn't always work anyways.
 #### You said that "depth buffer access isn't ready yet", what does this mean?
 There is a wip version that you can enable with `depthCapture = on`. It will lead to many problems especially on non nvidia hardware. Also the selected depth buffer isn't always the one you would want.
-#### Is there a way to change settings for reshade shaders?
-There is some support for it [#46](https://github.com/DadSchoorse/vkBasalt/pull/46). One easy way so to simply edit the shader file.

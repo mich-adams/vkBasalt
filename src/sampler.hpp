@@ -11,19 +11,12 @@
 
 #include "logical_device.hpp"
 
-#include "reshade/effect_module.hpp"
 namespace vkBasalt
 {
     VkSampler createSampler(LogicalDevice* pLogicalDevice);
 
     VkSampler createDepthSampler(LogicalDevice* pLogicalDevice);
 
-    VkSampler createReshadeSampler(LogicalDevice* pLogicalDevice, const reshadefx::sampler_info& samplerInfo);
-
-    VkSamplerAddressMode convertReshadeAddressMode(const reshadefx::texture_address_mode& addressMode);
-
-    void
-    convertReshadeFilter(const reshadefx::texture_filter& textureFilter, VkFilter& minFilter, VkFilter& magFilter, VkSamplerMipmapMode& mipmapMode);
-} // namespace vkBasalt
+ } // namespace vkBasalt
 
 #endif // SAMPLER_HPP_INCLUDED

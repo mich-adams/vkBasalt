@@ -1,5 +1,4 @@
 subdir('shader')
-subdir('reshade')
 
 vkBasalt_src = [
   'basalt.cpp',
@@ -7,7 +6,6 @@ vkBasalt_src = [
   'command_buffer.cpp',
   'config.cpp',
   'descriptor_set.cpp',
-  #'effect_bloom.cpp',
   'effect_cas.cpp',
   'effect.cpp',
   'effect_deband.cpp',
@@ -19,7 +17,6 @@ vkBasalt_src = [
   'effect_lift_gamma_gain.cpp',
   'effect_lut.cpp',
   'effect_reinhard.cpp',
-  'effect_reshade.cpp',
   'effect_sepia.cpp',
   'effect_simple.cpp',
   'effect_smaa.cpp',
@@ -37,7 +34,6 @@ vkBasalt_src = [
   'lut_cube.cpp',
   'memory.cpp',
   'renderpass.cpp',
-  'reshade_uniforms.cpp',
   'sampler.cpp',
   'shader.cpp',
   'stb_image.c',
@@ -65,7 +61,7 @@ shared_library(
   shader_include,
   link_with: [keyboard_input_x11_lib],
   include_directories: vkBasalt_include_path,
-  dependencies: [x11_dep, reshade_dep, stb_dep],
+  dependencies: [x11_dep, stb_dep ],
   gnu_symbol_visibility: 'hidden',
   install: true,
   install_dir: lib_dir,
