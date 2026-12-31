@@ -30,7 +30,6 @@
 #include "logger.hpp"
 
 #include "effect.hpp"
-#include "effect_film_noise.hpp"
 #include "effect_fxaa.hpp"
 #include "effect_cas.hpp"
 #include "effect_dls.hpp"
@@ -44,6 +43,7 @@
 #include "effect_reinhard.hpp"
 #include "effect_transfer.hpp"
 #include "effect_vibrance.hpp"
+#include "effect_film_grain.hpp"
 
 #define VKBASALT_NAME "VK_LAYER_VKBASALT_post_processing"
 
@@ -488,13 +488,7 @@ namespace vkBasalt
                     new VibranceEffect(pLogicalDevice, unormFormat, pLogicalSwapchain->imageExtent, firstImages, secondImages, pConfig.get())));
                 Logger::debug("created VibranceEffect");
             }
-            else if (effectStrings[i] == std::string("filmnoise"))
-            {
-                pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(
-                    new FilmNoiseEffect(pLogicalDevice, unormFormat, pLogicalSwapchain->imageExtent, firstImages, secondImages, pConfig.get())));
-                Logger::debug("created FilmNoiseEffect");
-            }
-            else if (effectStrings[i] == std::string("liftgammagain"))
+            else if (effectStrings[i] == std::string("lgg"))
             {
                 pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(
                     new LiftGammaGainEffect(pLogicalDevice, unormFormat, pLogicalSwapchain->imageExtent, firstImages, secondImages, pConfig.get())));
@@ -517,6 +511,12 @@ namespace vkBasalt
                 pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(
                     new ReinhardEffect(pLogicalDevice, unormFormat, pLogicalSwapchain->imageExtent, firstImages, secondImages, pConfig.get())));
                 Logger::debug("created ReinhardEffect");
+            }
+            else if (effectStrings[i] == std::string("filmgrain"))
+            {
+                pLogicalSwapchain->effects.push_back(std::shared_ptr<Effect>(
+                    new FilmGrainEffect(pLogicalDevice, unormFormat, pLogicalSwapchain->imageExtent, firstImages, secondImages, pConfig.get())));
+                Logger::debug("created FilmGrainEffect");
             }
             else
             {

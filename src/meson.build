@@ -11,7 +11,7 @@ vkBasalt_src = [
   'effect_deband.cpp',
   'effect_dls.cpp',
   'effect_dpx.cpp',
-  'effect_film_noise.cpp',
+  'effect_film_grain.cpp',
   'effect_fxaa.cpp',
   'effect_lens_flare.cpp',
   'effect_lift_gamma_gain.cpp',

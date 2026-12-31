@@ -3,7 +3,6 @@
 
 #define VK_NO_PROTOTYPES
 
-#pragma GCC system_header
 #include "vulkan/vulkan.h"
 #include "vulkan/vk_layer.h"
 

@@ -20,9 +20,8 @@ namespace vkBasalt
     const std::vector<uint32_t> dpx_frag = {
 #include "dpx.frag.h"
     };
-
-    const std::vector<uint32_t> film_noise_frag = {
-#include "film_noise.frag.h"
+    const std::vector<uint32_t> film_grain_frag = {
+#include "film_grain.frag.h"
     };
 
     const std::vector<uint32_t> full_screen_triangle_vert = {
