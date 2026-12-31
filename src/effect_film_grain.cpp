@@ -1,5 +1,7 @@
 #include "effect_film_grain.hpp"
 
+#include <cstring>
+
 #include "image_view.hpp"
 #include "descriptor_set.hpp"
 #include "buffer.hpp"
